@@ -1,0 +1,124 @@
+
+-- TASK 1: STUDENT MANAGEMENT DATABASE
+
+create database student_db;
+use student_db;
+
+create table students (
+    student_id int primary key auto_increment,
+    student_name varchar(100),
+    email varchar(100) unique,
+    department varchar(50),
+    age int,
+    marks decimal(5,2)
+);
+
+insert into students (student_name, email, department, age, marks)
+values
+('siri', 'siri@gmail.com', 'cse', 20, 89.50),
+('rahul', 'rahul@gmail.com', 'ece', 21, 78.50),
+('priya', 'priya@gmail.com', 'cse', 20, 92.00),
+('kiran', 'kiran@gmail.com', 'it', 22, 85.00),
+('ram', 'ram@gmail.com', 'eee', 21, 67.50),
+('sita', 'sita@gmail.com', 'cse', 20, 95.00),
+('arjun', 'arjun@gmail.com', 'mech', 22, 72.00),
+('divya', 'divya@gmail.com', 'it', 21, 88.50),
+('rohan', 'rohan@gmail.com', 'ece', 20, 76.00),
+('anusha', 'anusha@gmail.com', 'cse', 21, 91.50);
+
+select * from students;
+
+
+-- TASK 2: EMPLOYEE MANAGEMENT DATABASE
+
+create database company_db;
+use company_db;
+
+create table employees (
+    employee_id int primary key auto_increment,
+    employee_name varchar(100),
+    designation varchar(50),
+    department varchar(50),
+    salary decimal(10,2),
+    joining_date date
+);
+
+insert into employees (employee_name, designation, department, salary, joining_date)
+values
+('ravi', 'manager', 'hr', 55000, '2023-01-15'),
+('siri', 'developer', 'it', 45000, '2024-02-10'),
+('rahul', 'tester', 'testing', 35000, '2023-05-20'),
+('priya', 'designer', 'design', 40000, '2022-08-12'),
+('kiran', 'developer', 'it', 50000, '2021-06-18'),
+('ram', 'analyst', 'finance', 42000, '2024-01-05'),
+('divya', 'hr executive', 'hr', 38000, '2023-09-22'),
+('arjun', 'team lead', 'it', 65000, '2020-11-11'),
+('anusha', 'accountant', 'finance', 39000, '2022-04-14'),
+('rohan', 'tester', 'testing', 36000, '2024-03-01');
+
+select * from employees;
+
+
+-- TASK 3: PRODUCT INVENTORY DATABASE
+
+create database inventory_db;
+use inventory_db;
+
+create table products (
+    product_id int primary key auto_increment,
+    product_name varchar(100),
+    category varchar(50),
+    price decimal(10,2),
+    quantity int,
+    supplier varchar(100)
+);
+
+insert into products (product_name, category, price, quantity, supplier)
+values
+('laptop', 'electronics', 55000, 10, 'hp'),
+('mouse', 'accessories', 500, 50, 'dell'),
+('keyboard', 'accessories', 1200, 30, 'logitech'),
+('mobile', 'electronics', 20000, 15, 'samsung'),
+('monitor', 'electronics', 12000, 20, 'lg'),
+('printer', 'electronics', 15000, 8, 'canon'),
+('headphones', 'accessories', 2500, 25, 'sony'),
+('tablet', 'electronics', 18000, 12, 'apple'),
+('speaker', 'accessories', 3000, 18, 'boat'),
+('webcam', 'accessories', 2200, 22, 'logitech');
+
+select * from products;
+
+select product_name, price from products;
+
+
+-- TASK 4: HOSPITAL MANAGEMENT DATABASE
+
+create database hospital_db;
+use hospital_db;
+
+create table patients (
+    patient_id int primary key auto_increment,
+    patient_name varchar(100),
+    age int,
+    gender varchar(20),
+    disease varchar(100),
+    doctor_name varchar(100),
+    admission_date date
+);
+
+insert into patients (patient_name, age, gender, disease, doctor_name, admission_date)
+values
+('siri', 20, 'female', 'fever', 'ravi', '2026-01-10'),
+('rahul', 25, 'male', 'cold', 'kiran', '2026-01-12'),
+('priya', 30, 'female', 'diabetes', 'anil', '2026-01-15'),
+('ram', 45, 'male', 'blood pressure', 'ravi', '2026-01-18'),
+('divya', 22, 'female', 'headache', 'suresh', '2026-01-20'),
+('arjun', 35, 'male', 'asthma', 'kiran', '2026-01-22'),
+('anusha', 28, 'female', 'fever', 'anil', '2026-01-25'),
+('rohan', 50, 'male', 'heart problem', 'suresh', '2026-01-28'),
+('sita', 40, 'female', 'migraine', 'ravi', '2026-02-01'),
+('karthik', 32, 'male', 'allergy', 'kiran', '2026-02-05');
+
+select * from patients;
+
+select patient_name, disease from patients;
